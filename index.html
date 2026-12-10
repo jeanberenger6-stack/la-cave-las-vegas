@@ -1,38 +1,263 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La Cave Las Vegas - Gestion simple</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dozoapp - La Cave Las Vegas</title>
 <style>
-:root{--navy:#111d31;--gold:#d9b15f;--bg:#f3f5f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#172235}header{background:linear-gradient(120deg,#101a2b,#294263);color:white;padding:22px;border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:23px}header p{margin:7px 0 0;color:#f0d9a7}nav{display:flex;gap:7px;flex-wrap:wrap;background:#fff;padding:10px;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001}nav button{border:0;border-radius:8px;padding:11px 14px;background:#edf1f6;font-weight:bold;cursor:pointer}nav button.active{background:var(--navy);color:white}main{max-width:1100px;margin:20px auto;padding:0 14px 40px}.page{display:none}.page.active{display:block}h2{font-size:21px}.panel,.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #1722350c}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card small{color:#687589}.card strong{display:block;font-size:23px;margin-top:8px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{display:block;font-size:13px;font-weight:bold;margin:0 0 5px;color:#43516a}input,select{width:100%;padding:11px;border:1px solid #ccd4df;border-radius:8px;font-size:15px}button.primary,button.gold{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;cursor:pointer;margin-top:12px}button.primary{background:var(--navy);color:white}button.gold{background:var(--gold);color:#172235}.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:11px;border-radius:6px;font-size:13px;margin:12px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e8edf2}th{background:#f7f9fb;color:#536177}.drink-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.drink{background:white;border:1px solid #e5e9ef;border-radius:12px;padding:10px;text-align:center}.drink img{width:100%;height:115px;object-fit:contain;background:#f7f8fa;border-radius:8px}.drink .placeholder{height:115px;display:grid;place-items:center;background:#f1f3f6;color:#8792a2;border-radius:8px;font-size:13px}.drink b{display:block;margin:8px 0}.drink button{font-size:12px;padding:7px;border:0;border-radius:6px;background:#edf1f6;cursor:pointer;margin:2px}.total{font-size:20px;font-weight:bold;margin:12px 0}.receipt{max-width:420px;margin:15px auto;padding:18px;background:white;border:1px dashed #888;font-family:monospace;color:#111}.receipt h3,.receipt p{text-align:center}.receipt table{font-size:12px}.receipt th,.receipt td{padding:5px 2px;color:#111}.small{font-size:12px;color:#687589}@media print{body *{visibility:hidden!important}#receiptArea,#receiptArea *{visibility:visible!important}#receiptArea{position:absolute;left:0;top:0;width:100%;margin:0}.no-print{display:none!important}}
-
-nav button{font-size:14px;padding:12px 15px;border-radius:10px}button{min-height:40px}button.primary,button.gold{font-size:15px;padding:13px 17px}.card{border:1px solid #edf0f4}.card strong{font-size:22px}.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}.quick-actions button{border:0;border-radius:12px;background:#fff;color:#172235;padding:17px 10px;font-weight:bold;box-shadow:0 2px 9px #17223512}.quick-actions button span{display:block;font-size:24px;margin-bottom:6px}.stat-highlight{background:#fff8e8;border:1px solid #f1dfb8}.muted{color:#687589;font-size:13px}.form-title{margin:0 0 12px}.pill{display:inline-block;background:#eef3f8;border-radius:20px;padding:5px 9px;font-size:12px}@media(max-width:600px){header{padding:17px}header h1{font-size:20px}nav{gap:5px;padding:8px}nav button{flex:1 1 30%;font-size:12px;padding:10px 5px}main{margin:12px auto;padding:0 10px 30px}.panel{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card strong{font-size:18px}}
-</style></head><body>
-<header><h1>LA CAVE LAS VEGAS</h1><p>Chez Dozo Marocain · Bonoua · Gestion des ventes et des stocks</p></header>
-<nav><button class="active" data-page="home">🏠 Accueil</button><button data-page="sell">🧾 Vendre</button><button data-page="buy">📦 Ajouter stock</button><button data-page="catalog">🥤 Boissons</button><button data-page="history">📋 Historique</button><button data-page="expense">💸 Dépenses</button><button data-page="benefits">💰 Bénéfices</button></nav>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;font-family:Arial,sans-serif;color:#222}
+header{background:#151515;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;color:#e9b84c}header p{margin:7px 0 0}
+main{max-width:950px;margin:20px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+input,button,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#171717;color:white;border:0;font-weight:bold;cursor:pointer}
+button.gold{background:#c9952e;color:#111}
+button.red{background:#a32626}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+nav button{font-size:13px;padding:11px 4px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.small{font-size:13px;color:#666}.stat{font-size:23px;font-weight:bold;color:#b17c18}
+.hidden{display:none}.status{padding:9px;background:#fff4d6;border-radius:8px;font-size:13px}
+h2{font-size:19px;margin-top:0}label{font-size:13px;font-weight:bold}
+@media(min-width:650px){.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>DOZOAPP</h1>
+<p>LA CAVE LAS VEGAS · CHEZ DOZO MAROCAIN · BONOUA</p>
+</header>
 <main>
-<section id="home" class="page active"><h2>Bonjour ! 👋</h2><p class="muted">Voici la situation de ta cave aujourd’hui.</p><div class="quick-actions"><button onclick="goPage('sell')"><span>🧾</span>Nouvelle vente</button><button onclick="goPage('buy')"><span>📦</span>Ajouter une commande</button><button onclick="goPage('catalog')"><span>🥤</span>Voir les boissons</button><button onclick="goPage('benefits')"><span>💰</span>Mes bénéfices</button></div><div class="cards"><div class="card"><small>Ventes enregistrées</small><strong id="revenue">0 F</strong></div><div class="card"><small>Valeur d’achat du stock</small><strong id="stockValue">0 F</strong></div><div class="card"><small>Valeur de vente du stock</small><strong id="stockSaleValue">0 F</strong></div><div class="card"><small>Bénéfice possible du stock</small><strong id="stockPotential">0 F</strong></div><div class="card"><small>Dépenses enregistrées</small><strong id="expensesTotal">0 F</strong></div><div class="card stat-highlight"><small>Bénéfice net de la période</small><strong id="netProfit">0 F</strong></div></div><div class="panel"><h3>Stock disponible dans le frigo</h3><div class="tablewrap"><table><thead><tr><th>Boisson</th><th>Stock bouteilles</th><th>Coût moyen</th><th>Prix vente</th></tr></thead><tbody id="stockRows"></tbody></table></div></div><div class="notice">Important : cette version sauvegarde les données et les photos dans le navigateur de cet appareil. Elle ne synchronise pas encore plusieurs appareils ou comptes employés. Évite d'effacer les données du navigateur. Pour une utilisation en équipe, il faudra ensuite connecter Firebase et sécuriser les accès.</div></section>
-<section id="catalog" class="page"><h2>Mes boissons</h2><p class="small">Toutes les boissons de ton frigo, avec leurs photos et les quantités restantes.</p><div class="panel"><h3 class="form-title">Ajouter une nouvelle boisson</h3><div class="grid"><div><label>Nom de la boisson</label><input id="newDrinkName" placeholder="Ex. Beaufort, Guinness..."></div></div><button class="primary" id="addDrink">+ Ajouter la boisson</button></div><div id="drinkGrid" class="drink-grid"></div></section>
-<section id="buy" class="page"><h2>Ajouter une commande au stock</h2><p class="muted">Choisis 6 bouteilles (demi-casier), 12 ou 24. Le stock existant sera conservé et augmenté.</p><div class="panel"><div class="grid"><div><label>Boisson</label><select id="buyProduct"></select></div><div><label>Nombre de lots / casiers</label><input id="cases" type="number" min="1" value="1"></div><div><label>Format acheté</label><select id="perCase"><option value="6">6 bouteilles (demi-casier)</option><option value="12">12 bouteilles</option><option value="24">24 bouteilles</option></select></div><div><label>Prix d'achat du lot (FCFA)</label><input id="casePrice" type="number" min="0" placeholder="Ex. 5500"></div><div><label>Prix de vente par bouteille (FCFA)</label><input id="sellPrice" type="number" min="0" placeholder="Ex. 600"></div></div><div id="buyPreview" class="notice"></div><button class="primary" id="addPurchase">Enregistrer l'achat</button></div><div class="panel"><h3>Derniers achats</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Boisson</th><th>Casiers</th><th>Bouteilles</th><th>Coût total</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
-<section id="sell" class="page"><h2>Nouvelle vente – plusieurs boissons sur un reçu</h2><div class="panel"><div class="grid"><div><label>Boisson</label><select id="cartProduct"></select></div><div><label>Quantité en bouteilles</label><input id="cartQty" type="number" min="1" value="1"></div><div><label>Prix de vente par bouteille</label><input id="cartPrice" type="number" min="0"></div><div><label>Mode de paiement</label><select id="paymentMethod"><option>Espèces</option><option>Orange Money</option><option>Wave</option></select></div></div><div id="salePreview" class="drink-grid" style="margin-top:12px"></div><button class="gold" id="addCart">Ajouter au ticket</button><div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Boisson</th><th>Qté</th><th>Prix unité</th><th>Total</th><th></th></tr></thead><tbody id="cartRows"></tbody></table></div><div class="total" id="cartTotal">Total : 0 F</div><button class="primary" id="checkoutPrint">✓ Valider et imprimer le reçu</button> <button class="gold" id="checkoutNoPrint">Valider sans imprimer</button></div><div id="receiptArea"></div></section>
-<section id="history" class="page"><h2>Historique des ventes</h2><div class="panel"><div class="tablewrap"><table><thead><tr><th>Reçu</th><th>Date</th><th>Détail</th><th>Total</th><th>Bénéfice brut</th><th></th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
-<section id="benefits" class="page"><h2>Mes bénéfices</h2><div class="panel"><p class="muted">Le bénéfice est calculé sur les ventes moins le coût des boissons vendues et les dépenses de la période.</p><div class="cards"><div class="card"><small>Bénéfice brut</small><strong id="periodGross">0 F</strong></div><div class="card"><small>Dépenses de la période</small><strong id="periodExpenses">0 F</strong></div><div class="card stat-highlight"><small>Bénéfice net à retirer</small><strong id="periodNet">0 F</strong></div></div><div style="max-width:360px;margin:12px 0"><label>Nom de la personne qui retire le bénéfice</label><input id="withdrawPerson" placeholder="Ton nom ou celui du responsable"></div><button class="primary" id="closePeriod">Clôturer les 14 jours et enregistrer mon retrait</button><p class="muted">La clôture remet le compteur de la nouvelle période à zéro, mais ne supprime aucune vente, commande ou dépense.</p></div><div class="panel"><h3>Anciennes clôtures</h3><div class="tablewrap"><table><thead><tr><th>Date de clôture</th><th>Ventes brutes</th><th>Dépenses</th><th>Bénéfice retiré</th><th>Personne</th></tr></thead><tbody id="closureRows"></tbody></table></div></div></section><section id="expense" class="page"><h2>Enregistrer une dépense</h2><div class="panel"><div class="grid"><div><label>Motif</label><input id="expenseReason" placeholder="Transport, électricité…"></div><div><label>Montant (FCFA)</label><input id="expenseAmount" type="number" min="1"></div><div><label>Personne</label><input id="expenseStaff" placeholder="Nom"></div></div><button class="primary" id="addExpense">Enregistrer la dépense</button></div><div class="panel"><h3>Liste des dépenses</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Motif</th><th>Personne</th><th>Montant</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
-</main><script>
-let names=['Bock 50','Bock 66','Castel','Rhino','Cody’s','Cody’s bière','Vody'];const storageKey='caveLasVegas_v3';let db;try{db=JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){db=null}if(!db)db={products:{},purchases:[],sales:[],expenses:[],closures:[],receipt:1};db.purchases=db.purchases||[];db.sales=db.sales||[];db.expenses=db.expenses||[];db.closures=db.closures||[];names=Array.from(new Set([...names,...Object.keys(db.products||{})]));names.forEach(n=>{if(!db.products[n])db.products[n]={stock:0,cost:0,price:0,photo:''};if(db.products[n].photo===undefined)db.products[n].photo=''});let cart=[];
-const $=id=>document.getElementById(id),money=n=>Math.round(Number(n)||0).toLocaleString('fr-FR')+' F',now=()=>new Date().toLocaleString('fr-FR');function save(){try{localStorage.setItem(storageKey,JSON.stringify(db))}catch(e){alert('La mémoire du navigateur est pleine. Réduis la taille des photos ou utilise des images plus petites.');}render()}
-function fillSelect(id){$(id).innerHTML=names.map(n=>`<option value="${n}">${n}</option>`).join('')}fillSelect('buyProduct');fillSelect('cartProduct');
-function periodData(){let c=db.closures[db.closures.length-1],sales=db.sales.slice(c?c.salesCount:0),expenses=db.expenses.slice(c?c.expensesCount:0);return {sales,expenses,gross:sales.reduce((a,x)=>a+(Number(x.profit)||0),0),expenseTotal:expenses.reduce((a,x)=>a+(Number(x.amount)||0),0)}}
-function render(){let rev=db.sales.reduce((s,x)=>s+x.total,0),exp=db.expenses.reduce((s,x)=>s+x.amount,0),stockCost=names.reduce((s,n)=>s+db.products[n].stock*db.products[n].cost,0),stockRetail=names.reduce((s,n)=>s+db.products[n].stock*db.products[n].price,0),pd=periodData();$('revenue').textContent=money(rev);$('stockValue').textContent=money(stockCost);$('stockSaleValue').textContent=money(stockRetail);$('stockPotential').textContent=money(stockRetail-stockCost);$('expensesTotal').textContent=money(exp);$('netProfit').textContent=money(pd.gross-pd.expenseTotal);$('periodGross').textContent=money(pd.gross);$('periodExpenses').textContent=money(pd.expenseTotal);$('periodNet').textContent=money(pd.gross-pd.expenseTotal);$('stockRows').innerHTML=names.map(n=>{let p=db.products[n];return `<tr><td>${p.photo?`<img src="${p.photo}" alt="" style="width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:6px">`:''}${esc(n)}</td><td>${p.stock}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td></tr>`}).join('');$('purchaseRows').innerHTML=db.purchases.slice(-20).reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${x.cases}</td><td>${x.qty}</td><td>${money(x.total)}</td></tr>`).join('')||'<tr><td colspan="5">Aucune commande.</td></tr>';$('salesRows').innerHTML=db.sales.slice().reverse().map(x=>`<tr><td>${x.number}</td><td>${x.date}</td><td>${x.lines.map(l=>esc(l.name)+' × '+l.qty).join(', ')}</td><td>${money(x.total)}</td><td>${money(x.profit)}</td><td>${esc(x.payment||'—')} <button onclick="showReceipt('${x.number}')">Voir reçu</button></td></tr>`).join('')||'<tr><td colspan="6">Aucune vente.</td></tr>';$('expenseRows').innerHTML=db.expenses.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.reason)}</td><td>${esc(x.staff||'—')}</td><td>${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="4">Aucune dépense.</td></tr>';$('closureRows').innerHTML=db.closures.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${money(x.gross)}</td><td>${money(x.expenses)}</td><td>${money(x.net)}</td><td>${esc(x.staff||'—')}</td></tr>`).join('')||'<tr><td colspan="5">Aucune clôture pour le moment.</td></tr>';renderCatalog();renderCart();renderSalePreview()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderCatalog(){$('drinkGrid').innerHTML=names.map((n,i)=>{let p=db.products[n],pic=p.photo?`<img src="${p.photo}" alt="${esc(n)}">`:`<div class="placeholder">Photo non ajoutée</div>`;return `<div class="drink">${pic}<b>${n}</b><div class="small">Stock : ${p.stock} bouteille(s)</div><button onclick="document.getElementById('photo${i}').click()">Ajouter / changer photo</button><button onclick="removePhoto('${n}')">Retirer photo</button><input id="photo${i}" type="file" accept="image/*" hidden onchange="uploadPhoto(event,'${n}')"></div>`}).join('')}
+<section id="login" class="card">
+<h2>Connexion</h2>
+<p class="small">Connecte-toi avec ton adresse e-mail et ton mot de passe.</p>
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe">
+<button id="loginBtn" class="gold">Se connecter</button>
+<p id="loginMessage" class="small"></p>
+</section>
 
-$('addDrink').onclick=()=>{let n=$('newDrinkName').value.trim().replace(/[^A-Za-zÀ-ÿ0-9 -]/g,'');if(!n)return alert('Écris le nom de la boisson.');if(names.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Cette boisson existe déjà.');names.push(n);db.products[n]={stock:0,cost:0,price:0,photo:''};$('newDrinkName').value='';fillSelect('buyProduct');fillSelect('cartProduct');$('cartPrice').value=db.products[$('cartProduct').value].price||'';save();alert(n+' a été ajoutée. Tu peux maintenant ajouter sa photo et ses commandes.');};
-function uploadPhoto(event,name){let file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('Choisis un fichier image.');if(file.size>2*1024*1024)return alert('Choisis une photo de moins de 2 Mo.');let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),max=700,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);db.products[name].photo=canvas.toDataURL('image/jpeg',.78);save();alert('Photo enregistrée pour '+name+'.')};img.src=reader.result};reader.readAsDataURL(file);event.target.value=''}
-function removePhoto(name){if(confirm('Retirer la photo de '+name+' ?')){db.products[name].photo='';save()}}
-function previewBuy(){let c=+$('cases').value||0,per=+$('perCase').value,price=+$('casePrice').value||0,sp=+$('sellPrice').value||0;$('buyPreview').textContent=`${c} casier(s) × ${per} bouteilles = ${c*per} bouteilles. Achat total : ${money(c*price)}. Coût par bouteille : ${money(per?price/per:0)}. Recette possible : ${money(c*per*sp)}.`}['cases','perCase','casePrice','sellPrice'].forEach(id=>$(id).addEventListener('input',previewBuy));
-$('addPurchase').onclick=()=>{let name=$('buyProduct').value,c=+$('cases').value,per=+$('perCase').value,price=+$('casePrice').value,sp=+$('sellPrice').value;if(c<1||price<=0||sp<=0)return alert('Vérifie le nombre de casiers et les deux prix.');let qty=c*per,p=db.products[name],old=p.stock;p.cost=(old*p.cost+qty*(price/per))/(old+qty);p.stock+=qty;p.price=sp;db.purchases.push({date:now(),timestamp:Date.now(),name,cases:c,per,qty,total:c*price});save();alert('Achat enregistré : '+qty+' bouteilles ajoutées au stock.');$('cases').value=1;$('casePrice').value='';$('sellPrice').value='';previewBuy()};
-$('cartProduct').onchange=()=>{$('cartPrice').value=db.products[$('cartProduct').value].price||'';renderSalePreview()};function renderSalePreview(){let n=$('cartProduct').value,p=db.products[n];$('salePreview').innerHTML=p&&p.photo?`<div class="drink"><img src="${p.photo}" alt="${esc(n)}"><b>${n}</b><span class="small">Stock : ${p.stock}</span></div>`:`<div class="small">${n}: stock disponible ${p?p.stock:0} bouteille(s). Ajoute sa photo dans « Boissons & photos ».</div>`}
-$('addCart').onclick=()=>{let name=$('cartProduct').value,qty=+$('cartQty').value,price=+$('cartPrice').value,already=cart.filter(x=>x.name===name).reduce((s,x)=>s+x.qty,0);if(qty<1||price<=0)return alert('Indique une quantité et un prix valides.');if(already+qty>db.products[name].stock)return alert('Stock insuffisant. Disponible : '+db.products[name].stock);cart.push({name,qty,price});renderCart()};function renderCart(){$('cartRows').innerHTML=cart.map((x,i)=>`<tr><td>${x.name}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td><td><button onclick="removeCart(${i})">Retirer</button></td></tr>`).join('');$('cartTotal').textContent='Total : '+money(cart.reduce((s,x)=>s+x.qty*x.price,0))}function removeCart(i){cart.splice(i,1);renderCart()}
-function completeSale(printAfter){if(!cart.length)return alert('Ajoute au moins une boisson au ticket.');let lines=cart.map(x=>({...x,cost:db.products[x.name].cost}));for(let x of lines)if(x.qty>db.products[x.name].stock)return alert('Stock insuffisant pour '+x.name);let total=lines.reduce((s,x)=>s+x.qty*x.price,0),cost=lines.reduce((s,x)=>s+x.qty*x.cost,0),sale={number:'LV-'+String(db.receipt++).padStart(5,'0'),date:now(),timestamp:Date.now(),lines,total,cost,profit:total-cost,payment:$('paymentMethod').value};lines.forEach(x=>db.products[x.name].stock-=x.qty);db.sales.push(sale);cart=[];save();makeReceipt(sale);if(printAfter)setTimeout(()=>window.print(),250)}$('checkoutPrint').onclick=()=>completeSale(true);$('checkoutNoPrint').onclick=()=>completeSale(false);
-function makeReceipt(s){$('receiptArea').innerHTML=`<div class="receipt"><h3>LA CAVE LAS VEGAS</h3><p>Chez Dozo Marocain – Bonoua</p><hr><p>REÇU N° ${s.number}</p><p>${s.date}</p><p>Paiement : ${esc(s.payment||'Non précisé')}</p><hr><table><thead><tr><th>Article</th><th>Qté</th><th>Total</th></tr></thead><tbody>${s.lines.map(x=>`<tr><td>${x.name}<br>${money(x.price)} / unité</td><td>${x.qty}</td><td>${money(x.qty*x.price)}</td></tr>`).join('')}</tbody></table><hr><h3 style="text-align:right">TOTAL : ${money(s.total)}</h3><p>Merci pour votre visite !</p></div><div class="no-print" style="text-align:center"><button class="primary" onclick="window.print()">Imprimer le reçu</button></div>`}
-function showReceipt(num){let s=db.sales.find(x=>x.number===num);if(s){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('sell').classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='sell'));makeReceipt(s)}}
-$('closePeriod').onclick=()=>{let pd=periodData(),net=pd.gross-pd.expenseTotal;if(!pd.sales.length&&!pd.expenses.length)return alert('Aucune vente ou dépense à clôturer pour le moment.');if(!confirm('Confirmer la clôture ? Bénéfice net à retirer : '+money(net)+'. L’historique sera conservé.'))return;let staff=$('withdrawPerson').value.trim()||'Non précisé';db.closures.push({date:now(),gross:pd.gross,expenses:pd.expenseTotal,net,staff,salesCount:db.sales.length,expensesCount:db.expenses.length});$('withdrawPerson').value='';save();alert('Période clôturée. Le compteur de la nouvelle période repart à zéro.');};
-$('addExpense').onclick=()=>{let reason=$('expenseReason').value.trim(),amount=+$('expenseAmount').value,staff=$('expenseStaff').value.trim();if(!reason||amount<=0)return alert('Indique le motif et un montant valide.');db.expenses.push({date:now(),timestamp:Date.now(),reason,amount,staff});$('expenseReason').value='';$('expenseAmount').value='';save();alert('Dépense enregistrée.')};function goPage(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id))}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));$('cartPrice').value=db.products[$('cartProduct').value].price||'';previewBuy();render();
-</script></body></html>
+<section id="app" class="hidden">
+<div class="card">
+<div class="row"><div><b id="welcome">Bienvenue</b><div class="small" id="role"></div></div><button id="logout" style="width:auto">Déconnexion</button></div>
+<div class="status" id="connection">Vérification de la connexion…</div>
+</div>
+<nav>
+<button data-page="dashboard">Tableau de bord</button>
+<button data-page="sales">Enregistrer vente</button>
+<button data-page="products">Produits / Stocks</button>
+<button data-page="expenses">Dépenses</button>
+<button data-page="history">Historique</button>
+<button data-page="employees">Employés</button>
+</nav>
+
+<section id="dashboard" class="page card">
+<h2>Tableau de bord</h2>
+<div class="fields">
+<div class="card"><div class="small">Ventes enregistrées</div><div class="stat" id="totalSales">0 F</div></div>
+<div class="card"><div class="small">Bénéfice estimé</div><div class="stat" id="totalProfit">0 F</div></div>
+<div class="card"><div class="small">Dépenses</div><div class="stat" id="totalExpenses">0 F</div></div>
+<div class="card"><div class="small">Produits</div><div class="stat" id="productCount">0</div></div>
+</div>
+<p class="small">Les bénéfices sont calculés à partir des prix d'achat enregistrés.</p>
+</section>
+
+<section id="sales" class="page card hidden">
+<h2>Enregistrer une vente</h2>
+<label>Produit</label><select id="saleProduct"></select>
+<label>Quantité vendue</label><input id="saleQty" type="number" min="1" step="1" placeholder="Ex : 2">
+<button id="saveSale" class="gold">Valider la vente</button>
+<p id="saleMessage" class="small"></p>
+</section>
+
+<section id="products" class="page card hidden">
+<h2>Ajouter un produit</h2>
+<div id="adminProductForm">
+<label>Nom du produit</label><input id="productName" placeholder="Ex : Bock 50">
+<div class="fields">
+<div><label>Prix de vente (FCFA)</label><input id="salePrice" type="number" min="0" placeholder="500"></div>
+<div><label>Prix d'achat (FCFA)</label><input id="buyPrice" type="number" min="0" placeholder="Ex : 400"></div>
+</div>
+<label>Stock initial</label><input id="initialStock" type="number" min="0" placeholder="Ex : 24">
+<button id="addProduct" class="gold">Ajouter le produit</button>
+<hr>
+<h2>Liste des produits et stocks</h2>
+<div id="productList"></div>
+</div>
+<p id="sellerProductInfo" class="small hidden">Tu peux consulter les produits et les stocks. Seul le responsable peut les modifier.</p>
+</section>
+
+<section id="expenses" class="page card hidden">
+<h2>Enregistrer une dépense</h2>
+<div id="expenseForm">
+<label>Motif de la dépense</label><input id="expenseLabel" placeholder="Ex : Transport, glace…">
+<label>Montant (FCFA)</label><input id="expenseAmount" type="number" min="1" placeholder="Montant">
+<button id="addExpense" class="gold">Enregistrer la dépense</button>
+</div>
+<div id="expenseList"></div>
+</section>
+
+<section id="history" class="page card hidden">
+<h2>Historique des ventes</h2>
+<div id="salesList"></div>
+</section>
+
+<section id="employees" class="page card hidden">
+<h2>Créer un compte employé</h2>
+<div id="employeeForm">
+<label>Nom de l'employé</label><input id="employeeName" placeholder="Nom">
+<label>E-mail de connexion</label><input id="employeeEmail" type="email" placeholder="employe@email.com">
+<label>Mot de passe provisoire</label><input id="employeePassword" type="password" placeholder="Au moins 6 caractères">
+<button id="addEmployee" class="gold">Créer le compte</button>
+<p class="small">L'employé pourra se connecter et enregistrer les ventes.</p>
+</div>
+<p id="employeeMessage" class="small"></p>
+</section>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp, getApps} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, increment, query, orderBy, limit, writeBatch, serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyD21RBIv-uiv3wQjQzeDabk4ukAKCUrM6s",
+ authDomain:"cave-las-vegas.firebaseapp.com",
+ databaseURL:"https://cave-las-vegas-default-rtdb.firebaseio.com",
+ projectId:"cave-las-vegas",
+ storageBucket:"cave-las-vegas.firebasestorage.app",
+ messagingSenderId:"896695024455",
+ appId:"1:896695024455:web:80d86ce0fc104279e8ea62",
+ measurementId:"G-S3LGXS2YMB"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=initializeFirestore(appFirebase,{
+ localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})
+});
+const $=id=>document.getElementById(id);
+let currentUser=null, profile=null, products=[], sales=[], expenses=[];
+const money=n=>Number(n||0).toLocaleString("fr-FR")+" F";
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=()=>profile?.role==="admin";
+
+function message(id,text){$(id).textContent=text;}
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $(page).classList.remove("hidden");
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function connectionStatus(){
+ $("connection").textContent=navigator.onLine?"Connecté à Internet":"Hors ligne — les données en attente seront synchronisées au retour d'Internet.";
+}
+window.addEventListener("online",connectionStatus);
+window.addEventListener("offline",connectionStatus);
+connectionStatus();
+
+$("loginBtn").onclick=async()=>{
+ message("loginMessage","Connexion en cours…");
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
+ catch(e){message("loginMessage","Connexion impossible : vérifie ton e-mail et ton mot de passe.");}
+};
+$("logout").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(!snap.exists()){await signOut(auth);message("loginMessage","Compte sans rôle configuré. Demande au responsable de terminer la configuration.");return;}
+  profile=snap.data();
+  if(profile.active===false){await signOut(auth);message("loginMessage","Ce compte est désactivé.");return;}
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");
+  $("welcome").textContent="Bonjour "+(profile.name||user.email);
+  $("role").textContent=isAdmin()?"Responsable":"Employé";
+  $("adminProductForm").classList.toggle("hidden",!isAdmin());
+  $("sellerProductInfo").classList.toggle("hidden",isAdmin());
+  $("expenseForm").classList.toggle("hidden",!isAdmin());
+  $("employeeForm").classList.toggle("hidden",!isAdmin());
+  if(!isAdmin())document.querySelector('[data-page="employees"]').classList.add("hidden");
+  await refreshData();
+ }catch(e){message("loginMessage","Erreur de chargement. Vérifie les règles Firestore.");}
+});
+
+async function refreshData(){
+ const [p,s,x]=await Promise.all([
+  getDocs(collection(db,"produits")),
+  getDocs(query(collection(db,"ventes"),orderBy("createdAt","desc"),limit(100))),
+  isAdmin()?getDocs(query(collection(db,"depenses"),orderBy("createdAt","desc"),limit(100))):Promise.resolve({docs:[]})
+ ]);
+ products=p.docs.map(d=>({id:d.id,...d.data()}));
+ sales=s.docs.map(d=>({id:d.id,...d.data()}));
+ expenses=x.docs.map(d=>({id:d.id,...d.data()}));
+ render();
+}
+function render(){
+ $("saleProduct").innerHTML=products.filter(p=>p.active!==false).map(p=>`<option value="${safe(p.id)}">${safe(p.name)} — stock : ${Number(p.stock||0)}</option>`).join("");
+ $("productList").innerHTML=products.map(p=>`<div class="row"><div><b>${safe(p.name)}</b><div class="small">Vente : ${money(p.salePrice)} · Achat : ${money(p.buyPrice)} · Stock : ${p.stock||0}</div></div>${isAdmin()?`<button class="red" style="width:auto" data-delete-product="${safe(p.id)}">Supprimer</button>`:""}</div>`).join("")||"Aucun produit pour le moment.";
+ $("salesList").innerHTML=sales.map(s=>`<div class="row"><div><b>${safe(s.productName)}</b><div class="small">${s.quantity} × ${money(s.unitSalePrice)} · ${safe(s.sellerName||"")} </div></div><b>${money(s.total)}</b></div>`).join("")||"Aucune vente.";
+ $("expenseList").innerHTML=expenses.map(x=>`<div class="row"><span>${safe(x.label)}</span><b>${money(x.amount)}</b></div>`).join("");
+ const total=sales.reduce((a,s)=>a+Number(s.total||0),0);
+ const profit=sales.reduce((a,s)=>a+Number(s.profit||0),0);
+ const exp=expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ $("totalSales").textContent=money(total);
+ $("totalProfit").textContent=money(profit-exp);
+ $("totalExpenses").textContent=money(exp);
+ $("productCount").textContent=products.length;
+}
+$("addProduct").onclick=async()=>{
+ if(!isAdmin())return;
+ const name=$("productName").value.trim(),sale=Number($("salePrice").value),buy=Number($("buyPrice").value),stock=Number($("initialStock").value);
+ if(!name||$("salePrice").value===""||$("buyPrice").value===""||$("initialStock").value===""||sale<0||buy<0||stock<0)return alert("Remplis correctement tous les champs.");
+ try{
+  await addDoc(collection(db,"produits"),{name,salePrice:sale,buyPrice:buy,stock,active:true,createdAt:serverTimestamp()});
+  ["productName","salePrice","buyPrice","initialStock"].forEach(id=>$(id).value="");
+  await refreshData();alert("Produit ajouté !");
+ }catch(e){alert("Impossible d'ajouter le produit. Vérifie les règles Firebase.");}
+};
+$("productList").onclick=async e=>{
+ const id=e.target.dataset.deleteProduct;if(!id||!isAdmin())return;
+ if(confirm("Supprimer ce produit ?")){await deleteDoc(doc(db,"produits",id));await refreshData();}
+};
+$("saveSale").onclick=async()=>{
+ const p=products.find(x=>x.id===$("saleProduct").value),qty=Number($("saleQty").value);
+ if(!p||!Number.isInteger(qty)||qty<1)return message("saleMessage","Choisis un produit et une quantité valide.");
+ if(Number(p.stock||0)<qty)return message("saleMessage","Stock insuffisant.");
+ const total=Number(p.salePrice)*qty,cost=Number(p.buyPrice)*qty;
+ try{
+  const batch=writeBatch(db);
+  const saleRef=doc(collection(db,"ventes"));
+  batch.set(saleRef,{productId:p.id,productName:p.name,quantity:qty,unitSalePrice:Number(p.salePrice),unitBuyPrice:Number(p.buyPrice),total,cost,profit:total-cost,sellerUid:currentUser.uid,sellerName:profile.name||currentUser.email,createdAt:serverTimestamp()});
+  batch.update(doc(db,"produits",p.id),{stock:increment(-qty)});
+  await batch.commit();
+  $("saleQty").value="";message("saleMessage","Vente enregistrée !");
+  await refreshData();
+ }catch(e){message("saleMessage","Vente non enregistrée. Réessaie quand la connexion sera disponible.");}
+};
+$("addExpense").onclick=async()=>{
+ const label=$("expenseLabel").value.trim(),amount=Number($("expenseAmount").value);
+ if(!label||amount<=0)return alert("Indique le motif et un montant valide.");
+ try{await addDoc(collection(db,"depenses"),{label,amount,createdBy:currentUser.uid,createdAt:serverTimestamp()});$("expenseLabel").value="";$("expenseAmount").value="";await refreshData();}
+ catch(e){alert("Impossible d'enregistrer la dépense.");}
+};
+$("addEmployee").onclick=async()=>{
+ if(!isAdmin())return;
+ const name=$("employeeName").value.trim(),email=$("employeeEmail").value.trim(),password=$("employeePassword").value;
+ if(!name||!email||password.length<6)return message("employeeMessage","Remplis les champs. Le mot de passe doit avoir 6 caractères minimum.");
+ try{
+  const secondaryApp=initializeApp(firebaseConfig,"employeeCreator");
+  const secondaryAuth=getAuth(secondaryApp);
+  const credential=await createUserWithEmailAndPassword(secondaryAuth,email,password);
+  await setDoc(doc(db,"users",credential.user.uid),{name,email,role:"seller",active:true,createdAt:serverTimestamp()});
+  await signOut(secondaryAuth);
+  message("employeeMessage","Compte employé créé avec succès.");
+  $("employeeName").value="";$("employeeEmail").value="";$("employeePassword").value="";
+ }catch(e){message("employeeMessage","Création impossible. Vérifie que l'authentification e-mail/mot de passe est activée dans Firebase.");}
+};
+</script>
+</body>
+</html>
